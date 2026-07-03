@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CV d'Agathe Pascal — Data Scientist. Ingénieure ENSTA Paris, Master 2 Data Science de l'Institut Polytechnique de Paris.">
+<title>Agathe Pascal — Data Scientist</title>
+<style>
+  :root {
+    --blue: #304263;
+    --blue-light: #46598a;
+    --ink: #1f2430;
+    --muted: #5c6470;
+    --bg: #f6f7fa;
+    --card: #ffffff;
+    --line: #e3e7ee;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Source Sans Pro", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  a { color: var(--blue-light); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Header ---------- */
+  header {
+    background: var(--blue);
+    color: #fff;
+    padding: 3rem 1.5rem 2.5rem;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255,255,255,.55);
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+  .header-text h1 .surname { text-transform: uppercase; }
+  .header-text .role {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #dbe2f0;
+    margin-top: .15rem;
+  }
+  .header-text .tagline {
+    max-width: 34rem;
+    margin-top: .6rem;
+    color: #c7d0e2;
+    font-size: .97rem;
+  }
+  .contact-row {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .6rem;
+    font-size: .9rem;
+  }
+  .contact-row a, .contact-row span {
+    color: #fff;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+    padding: .3rem .85rem;
+    white-space: nowrap;
+  }
+  .contact-row a:hover { background: rgba(255,255,255,.22); text-decoration: none; }
+
+  /* ---------- Layout ---------- */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3.5rem;
+  }
+  section { margin-top: 2.2rem; }
+  section:first-child { margin-top: 0; }
+  h2 {
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    color: var(--blue);
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: .35rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .entry {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: .8rem;
+  }
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .entry-head h3 { font-size: 1.02rem; font-weight: 700; }
+  .entry-head .dates {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .entry .org {
+    font-style: italic;
+    color: var(--muted);
+    font-size: .93rem;
+    margin-top: .1rem;
+  }
+  .entry ul {
+    margin-top: .55rem;
+    padding-left: 1.15rem;
+    font-size: .95rem;
+  }
+  .entry li { margin-top: .25rem; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: .8rem;
+  }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .9rem 1.1rem;
+  }
+  .skill-group h3 {
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--blue);
+    margin-bottom: .5rem;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .chips span {
+    font-size: .84rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .15rem .65rem;
+  }
+
+  /* ---------- Extras ---------- */
+  .extras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: .8rem;
+    font-size: .95rem;
+  }
+  .extras .entry { margin-bottom: 0; }
+  .extras h3 {
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--blue);
+    margin-bottom: .4rem;
+  }
+
+  footer {
+    text-align: center;
+    font-size: .85rem;
+    color: var(--muted);
+    padding: 0 1.5rem 2.5rem;
+  }
+
+  @media (max-width: 560px) {
+    header { padding: 2.2rem 1.2rem 2rem; }
+    .header-inner { gap: 1.2rem; }
+    .photo { width: 100px; height: 100px; }
+    .header-text h1 { font-size: 1.6rem; }
+    main { padding: 1.5rem 1rem 2.5rem; }
+    .entry { padding: .9rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <img class="photo" src="pp.jpg" alt="Photo d'Agathe Pascal">
+    <div class="header-text">
+      <h1>Agathe <span class="surname">Pascal</span></h1>
+      <p class="role">Data Scientist</p>
+      <p class="tagline">Ingénieure ENSTA Paris et diplômée du Master 2 Data Science de l'Institut Polytechnique de Paris. Solide socle en statistiques, machine learning et mathématiques appliquées.</p>
+      <div class="contact-row">
+        <a href="mailto:agathe.pascal@ensta.fr">agathe.pascal@ensta.fr</a>
+        <span>Paris, France</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <h2>Expérience professionnelle</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Stage – Consultante Data Science / IA</h3>
+      <span class="dates">04/2026 – 09/2026</span>
+    </div>
+    <p class="org">Headmind Partners / mission ENGIE — Paris, France</p>
+    <ul>
+      <li><strong>Headmind</strong> — R&amp;D en apprentissage par renforcement et fine-tuning de modèles de langage : conception de protocoles d'expérimentation, entraînement et évaluation des modèles, analyse quantitative des résultats.</li>
+      <li><strong>ENGIE</strong> — Conception d'un pipeline d'extraction et de structuration de données documentaires hétérogènes (DOCX, YAML, PPTX, CSV) pour la génération automatique de diagrammes de processus métier (BPMN).</li>
+      <li><strong>ENGIE</strong> — Développement d'un module de correction automatique des processus générés, avec vérification structurelle et sémantique des diagrammes produits.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Stage développement logiciel</h3>
+      <span class="dates">03/2025 – 08/2025</span>
+    </div>
+    <p class="org">Setec Hydratec — Paris, France</p>
+    <ul>
+      <li>Développement de modèles de machine learning (Python) pour la prédiction de la consommation d'eau : préparation des données, entraînement et comparaison des modèles.</li>
+      <li>Conception et développement d'un logiciel de bilan carbone dédié aux réseaux d'eau potable et d'assainissement.</li>
+      <li>Couplage de moteurs de calcul et fiabilisation de la passerelle de simulation hydraulique.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Stage Data Scientist</h3>
+      <span class="dates">09/2024 – 02/2025</span>
+    </div>
+    <p class="org">Withings — Paris, France</p>
+    <ul>
+      <li>Construction de scores de prédiction de pathologies à partir de données de santé à grande échelle issues d'objets connectés : feature engineering, modélisation et évaluation (Python, SQL).</li>
+      <li>Développement de pipelines de données automatisés pour industrialiser les analyses récurrentes.</li>
+      <li>Conception d'un tableau de bord de visualisation des tendances de la base de données, à destination des équipes métier.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Stage de recherche</h3>
+      <span class="dates">05/2024 – 08/2024</span>
+    </div>
+    <p class="org">Instituto Superior Técnico — Lisbonne, Portugal</p>
+    <ul>
+      <li>Modélisation du flux sanguin aortique à partir d'images IRM 4D (Matlab).</li>
+      <li>Estimation de paramètres par minimisation de l'erreur pour affiner les modèles hémodynamiques.</li>
+      <li>Stage de recherche en environnement international, travail quotidien en anglais.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Formation</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Master 2 – Data Sciences</h3>
+      <span class="dates">2025 – 2026</span>
+    </div>
+    <p class="org">Institut Polytechnique de Paris (IP Paris)</p>
+    <ul>
+      <li>Apprentissage statistique, machine learning, deep learning, optimisation, reinforcement learning.</li>
+      <li>Méthodes avancées en mathématiques appliquées et statistiques.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>ENSTA Paris</h3>
+      <span class="dates">2022 – 2026</span>
+    </div>
+    <p class="org">Top 5 des écoles d'ingénieurs françaises</p>
+    <ul>
+      <li>Majeure Mathématiques appliquées : statistiques, probabilités, optimisation, recherche opérationnelle, informatique.</li>
+      <li>Autres : Droit-Économie, Gestion de projet, Langues.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Classe préparatoire (CPGE) MPSI – PSI*</h3>
+      <span class="dates">2020 – 2022</span>
+    </div>
+    <p class="org">Lycée Thiers — Marseille, France</p>
+    <ul>
+      <li>Mathématiques, Physique, Sciences de l'ingénieur.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projets académiques</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Bilan énergétique – Capstone industriel (Vinci)</h3>
+      <span class="dates">2025 – 2026</span>
+    </div>
+    <p class="org">Master 2 Data Science, projet avec Vinci Construction</p>
+    <ul>
+      <li>Détection de dérives capteurs et de sur-consommations énergétiques de bassins de traitement des eaux à partir de 4 ans de données capteurs bruitées ; recalage par appariement de quantiles, modèle de substitution ML.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Hi!ckathon – IA &amp; Éducation</h3>
+      <span class="dates">2025</span>
+    </div>
+    <p class="org">Hi! PARIS, hackathon (équipe de 5)</p>
+    <ul>
+      <li>Pipeline complet (EDA à modèle) en temps contraint : prédiction des facteurs de réussite scolaire, interprétabilité par SHAP.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Analyse de données – Cotisations Alumni</h3>
+      <span class="dates">2024</span>
+    </div>
+    <p class="org">Junior Entreprise, ENSTA Paris</p>
+    <ul>
+      <li>Analyse exploratoire (Python) des cotisations. Construction d'indicateurs, détection de tendances et clustering des profils.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Compétences</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>Langages</h3>
+      <div class="chips"><span>Python</span><span>SQL</span><span>R</span><span>C/C++</span><span>Julia</span><span>Matlab</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Data / ML</h3>
+      <div class="chips"><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>PyTorch</span><span>HuggingFace</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>MLOps / Infra</h3>
+      <div class="chips"><span>MLflow</span><span>Docker</span><span>Databricks</span><span>Git/GitHub</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>NLP / LLM</h3>
+      <div class="chips"><span>LangChain</span><span>vLLM</span><span>FAISS</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Langues &amp; divers</h2>
+  <div class="extras">
+    <div class="entry">
+      <h3>Langues</h3>
+      <p>Français : <strong>maternelle</strong><br>
+         Anglais : <strong>courant</strong><br>
+         Allemand : <strong>intermédiaire</strong></p>
+    </div>
+    <div class="entry">
+      <h3>Autres</h3>
+      <p>Permis B (2021)<br>
+         Premier Secours (PSC1)<br>
+         Premier Secours en Santé Mentale (PSSM)</p>
+    </div>
+    <div class="entry">
+      <h3>Associatif</h3>
+      <p>Présidente de l'association photo : gestion d'équipe et organisation d'événements.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Agathe Pascal
+</footer>
+
+</body>
+</html>
